@@ -1,5 +1,7 @@
 // 가짜 API. API_CONTRACT.md의 응답 모양을 따른다. M6은 /health, /me, /me/profile만 구현하고
 // 나머지는 M7~M8에서 채운다(아래 not_implemented).
+import { handleTraining } from './training.js';
+
 const PROFILES = 'mock_profiles';
 
 const load = () => {
@@ -44,6 +46,10 @@ export async function handleMock(method, path, body, session) {
     return { status: 201, body: { profile } };
   }
 
-  // 오늘 진행·훈련·통계·순위 등은 M7 이후
+  // 오늘 진행·훈련·일시 중지 (M7)
+  const training = handleTraining(route, uid, profiles[uid], body);
+  if (training) return training;
+
+  // 퀴즈·통계·순위 등은 M8 이후
   return err(501, 'server_error', '목업에 아직 구현되지 않은 API예요.');
 }

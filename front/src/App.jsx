@@ -6,6 +6,7 @@ import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
 import ProfileSetup from './pages/ProfileSetup.jsx';
 import Home from './pages/Home.jsx';
+import Read from './pages/Read.jsx';
 import Placeholder from './pages/Placeholder.jsx';
 
 export default function App() {
@@ -22,7 +23,7 @@ export default function App() {
         <Route element={<RequireProfile />}>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
-            <Route path="/train/:attemptId/read" element={<Placeholder title="읽기" module="M7" />} />
+            <Route path="/train/:attemptId/read" element={<Read />} />
             <Route path="/train/:attemptId/quiz" element={<Placeholder title="문제 풀이" module="M8" />} />
             <Route path="/train/:attemptId/result" element={<Placeholder title="결과" module="M8" />} />
             <Route path="/stats" element={<Placeholder title="내 기록" module="M9" />} />

@@ -17,3 +17,16 @@ fieldset { border: 1px solid #ccd; border-radius: 8px; }
 .topbar nav { flex: 1; display: flex; gap: 1rem; }
 .topbar .brand { font-weight: 700; text-decoration: none; color: #222; }
 .mock-banner { background: #ffe9a8; text-align: center; font-size: .8rem; padding: .2rem; }
+.progress { height: 12px; background: #e3e6ee; border-radius: 6px; overflow: hidden; }
+.progress > div { height: 100%; background: #2f6fed; }
+.notice { background: #eef3ff; border-radius: 8px; padding: .8rem; margin: 0; }
+.read-head { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1rem; }
+.hourglass { width: 64px; height: 106px; }
+.countdown { font-size: 2.4rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.passage { background: #fff; border-radius: 12px; padding: 1.2rem 1.5rem; box-shadow: 0 1px 4px #0002; font-size: 1.15rem; line-height: 2; }
+.passage h2 { margin-top: 0; }
+.passage p { margin: 0; }
+.paused-box { text-align: center; align-items: center; }
+.actions { display: flex; gap: .6rem; margin-top: 1rem; flex-wrap: wrap; }
+button.secondary { background: #667; }
+button.danger { background: #c0261c; margin-left: auto; }
