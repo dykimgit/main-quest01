@@ -21,9 +21,12 @@ export function useCountdown(base, running, onExpire) {
     if (!running) return undefined;
     const t0 = performance.now();
     const tick = () => {
-      const v = Math.max(0, base.sec - ((performance.now() - t0) / 1000) * SCALE);
+      const elapsed = ((performance.now() - t0) / 1000) * SCALE;
+      const v = Math.max(0, base.sec - elapsed);
       setLeft(v);
-      if (v <= 0 && !expired.current) {
+      // 계약상 remaining_sec은 내림 정수라 실제 남은 시간은 sec 이상 sec+1 미만이다.
+      // 표시는 0으로 두되 만료 호출은 1초 더 기다려, 서버가 활성 시간 ≥ L(timeout)로 판정하게 한다.
+      if (elapsed >= base.sec + 1 && !expired.current) {
         expired.current = true;
         cb.current();
       }

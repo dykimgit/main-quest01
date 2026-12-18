@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './components/AuthProvider.jsx';
 import { RequireProfile, RequireSession, PublicOnly } from './components/Guards.jsx';
 import Layout from './components/Layout.jsx';
@@ -11,6 +11,7 @@ import Quiz from './pages/Quiz.jsx';
 import Result from './pages/Result.jsx';
 import Stats from './pages/Stats.jsx';
 import Ranking from './pages/Ranking.jsx';
+import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
   return (
@@ -33,7 +34,7 @@ export default function App() {
             <Route path="/ranking" element={<Ranking />} />
           </Route>
         </Route>
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </AuthProvider>
   );
