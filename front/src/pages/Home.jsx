@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../components/AuthProvider.jsx';
 import { api } from '../lib/api.js';
+import { errorMessage } from '../lib/errors.js';
 
 // 홈: 오늘 진행률, 훈련 시작/이어서 하기, 지문 소진·할당량 완료 안내.
 export default function Home() {
@@ -10,17 +11,20 @@ export default function Home() {
   const [today, setToday] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [streak, setStreak] = useState(null);
 
   const load = useCallback(async () => {
     try {
       setToday(await api.get('/today'));
     } catch (e) {
-      setError(e.message);
+      setError(errorMessage(e));
     }
   }, []);
 
   useEffect(() => {
     load();
+    // 연속 달성일은 부가 정보라 실패해도 홈은 그대로 보여 준다.
+    api.get('/stats/me?days=1').then((s) => setStreak(s.streak_days), () => {});
   }, [load]);
 
   const routeFor = (a) => `/train/${a.id}/${a.status === 'reading' ? 'read' : 'quiz'}`;
@@ -35,7 +39,7 @@ export default function Home() {
     } catch (e) {
       if (e.code === 'attempt_in_progress') await load(); // 이어서 하기로 바뀐다
       else if (e.code === 'quota_done' || e.code === 'no_passages_left') await load();
-      setError(e.message);
+      setError(errorMessage(e));
       setBusy(false);
     }
   }
@@ -61,8 +65,10 @@ export default function Home() {
   return (
     <section>
       <h1>안녕, {profile.nickname}!</h1>
-      {error && <p className="error">{error}</p>}
-      {!today && !error && <p>불러오는 중…</p>}
+      {streak != null && <p className="hint">연속 달성 {streak}일{streak === 0 ? ' · 오늘 3개를 끝내면 시작돼요' : ''}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
+      {!today && !error && <p role="status">불러오는 중…</p>}
+      {!today && error && <button onClick={() => { setError(''); load(); }}>다시 시도</button>}
       {today && (
         <div className="card">
           <div className="progress-text">

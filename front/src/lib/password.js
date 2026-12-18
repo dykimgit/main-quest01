@@ -7,3 +7,6 @@ export function checkPassword(pw) {
   if (!/[0-9]/.test(pw)) problems.push('숫자를 포함해 주세요.');
   return problems;
 }
+
+// 이메일 형식의 간단한 확인(진짜 검증은 인증 서비스가 한다)
+export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

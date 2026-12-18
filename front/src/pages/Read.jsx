@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
+import { errorMessage } from '../lib/errors.js';
 import { useCountdown } from '../lib/useCountdown.js';
 import Hourglass from '../components/Hourglass.jsx';
 
@@ -34,7 +35,7 @@ export default function Read() {
       apply(a);
       setState({ status: 'ready' });
     } catch (e) {
-      setState({ status: 'error', message: e.message });
+      setState({ status: 'error', message: errorMessage(e) });
     }
   }, [attemptId, apply, nav]);
 
@@ -50,7 +51,7 @@ export default function Read() {
       nav(`/train/${attemptId}/quiz`, { replace: true });
     } catch (e) {
       // 다른 곳에서 일시 중지했거나 상태가 바뀐 경우: 서버 상태를 다시 읽는다
-      setMessage(e.message);
+      setMessage(errorMessage(e));
       await load();
       setBusy(false);
     }
@@ -68,7 +69,7 @@ export default function Read() {
       const res = await api.post(`/attempts/${attemptId}/${path}`, {});
       onOk(res);
     } catch (e) {
-      setMessage(e.message);
+      setMessage(errorMessage(e));
       if (['already_paused', 'not_paused', 'invalid_state', 'attempt_paused'].includes(e.code)) await load();
     } finally {
       setBusy(false);
@@ -85,7 +86,8 @@ export default function Read() {
   if (state.status === 'error') {
     return (
       <section className="card">
-        <p className="error">{state.message}</p>
+        <p className="error" role="alert">{state.message}</p>
+        <button onClick={load}>다시 시도</button>
         <Link to="/">홈으로</Link>
       </section>
     );

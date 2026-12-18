@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
+import { errorMessage } from '../lib/errors.js';
 
 const MAX_REREAD = 4;
 const PENALTY = 20;
@@ -46,7 +47,7 @@ export default function Quiz() {
       }
       setState({ status: 'ready' });
     } catch (e) {
-      setState({ status: 'error', message: e.message });
+      setState({ status: 'error', message: errorMessage(e) });
     }
   }, [attemptId, nav]);
 
@@ -67,7 +68,7 @@ export default function Quiz() {
     try {
       onOk(await api.post(`/attempts/${attemptId}/${path}`, body));
     } catch (e) {
-      setMessage(e.message);
+      setMessage(errorMessage(e));
       if (['already_paused', 'not_paused', 'invalid_state', 'attempt_paused', 'reread_limit'].includes(e.code)) await load();
     } finally {
       setBusy(false);
@@ -104,7 +105,8 @@ export default function Quiz() {
   if (state.status === 'error') {
     return (
       <section className="card">
-        <p className="error">{state.message}</p>
+        <p className="error" role="alert">{state.message}</p>
+        <button onClick={load}>다시 시도</button>
         <Link to="/">홈으로</Link>
       </section>
     );

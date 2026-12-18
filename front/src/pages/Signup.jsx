@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { signUp, checkPassword } from '../lib/auth.js';
+import { EMAIL } from '../lib/password.js';
 
 export default function Signup() {
   const [email, setEmail] = useState('');
@@ -12,6 +13,7 @@ export default function Signup() {
   async function onSubmit(e) {
     e.preventDefault();
     setError('');
+    if (!EMAIL.test(email.trim())) return setError('이메일 형식을 확인해 주세요. 예: name@example.com');
     const problems = checkPassword(password);
     if (problems.length) {
       setError(`비밀번호: ${problems.join(' ')}`);
@@ -26,14 +28,14 @@ export default function Signup() {
   }
 
   return (
-    <form className="card" onSubmit={onSubmit}>
+    <form className="card" onSubmit={onSubmit} noValidate>
       <h1>가입</h1>
       <p className="hint">닉네임과 레벨은 다음 화면에서 정해요.</p>
       <label>이메일
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
+        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
       </label>
       <label>비밀번호
-        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="new-password" />
+        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
       </label>
       <p className="hint">8자 이상, 영문 대문자·소문자·숫자를 모두 포함해 주세요.</p>
       {error && <p className="error" role="alert">{error}</p>}

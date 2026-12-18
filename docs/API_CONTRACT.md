@@ -1,6 +1,6 @@
 # API 계약 — 중학생 독해력 훈련 웹 서비스 (MVP)
 
-> 상태: **v0.1 (M0 작성, 사용자 확인 대기)**
+> 상태: **v0.2 (v0.1 + `GET /stats/me`의 `daily[].avg_speed_cpm` 추가, M9)**
 > 기준: [2_TECH_SPEC.md](2_TECH_SPEC.md) 6절(API), [1_PRD.md](1_PRD.md) 4·6절(규칙). 프론트 목업(M6)과 백엔드 테스트(M3~M5)가 이 문서를 같이 기준으로 삼는다.
 > 이 문서의 ```json 블록은 모두 파싱 가능한 완전한 JSON이다 (`npm run check:contract`로 검증). 생략·주석은 JSON 밖 문장으로 쓴다.
 
@@ -754,20 +754,20 @@ JWT 불필요. 비밀 정보 없음.
 {
   "days": 7,
   "daily": [
-    { "date": "2026-03-04", "score": 0, "completed_count": 0 },
-    { "date": "2026-03-05", "score": 240, "completed_count": 3 },
-    { "date": "2026-03-06", "score": 0, "completed_count": 0 },
-    { "date": "2026-03-07", "score": 180, "completed_count": 3 },
-    { "date": "2026-03-08", "score": 266, "completed_count": 3 },
-    { "date": "2026-03-09", "score": 251, "completed_count": 3 },
-    { "date": "2026-03-10", "score": 84, "completed_count": 1 }
+    { "date": "2026-03-04", "score": 0, "completed_count": 0, "avg_speed_cpm": null },
+    { "date": "2026-03-05", "score": 240, "completed_count": 3, "avg_speed_cpm": 405.1 },
+    { "date": "2026-03-06", "score": 0, "completed_count": 0, "avg_speed_cpm": null },
+    { "date": "2026-03-07", "score": 180, "completed_count": 3, "avg_speed_cpm": 398.6 },
+    { "date": "2026-03-08", "score": 266, "completed_count": 3, "avg_speed_cpm": 421.0 },
+    { "date": "2026-03-09", "score": 251, "completed_count": 3, "avg_speed_cpm": 430.4 },
+    { "date": "2026-03-10", "score": 84, "completed_count": 1, "avg_speed_cpm": 412.3 }
   ],
   "avg_reading_speed_cpm": 412.3,
   "streak_days": 3
 }
 ```
 
-`daily`는 오래된 날부터 오늘까지 오름차순. `avg_reading_speed_cpm`은 `submitted` attempt가 없으면 `null`. `streak_days`는 오늘 또는 어제까지 이어지는, 3개를 모두 끝낸(할당량 달성) 연속 일수.
+`daily`는 오래된 날부터 오늘까지 오름차순. `daily[].avg_speed_cpm`은 그날 `submitted`된 attempt의 분당 글자 수 평균(소수 첫째 자리 반올림)이며, 그날 `submitted`가 없으면(기록 없는 날, 포기만 한 날) `null`. `avg_reading_speed_cpm`은 조회 기간 안의 `submitted` attempt 평균이며, 없으면 `null`. `streak_days`는 오늘 또는 어제까지 이어지는, 3개를 모두 끝낸(할당량 달성) 연속 일수.
 
 오류 `400` (`days` 범위 오류): `invalid_input`.
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { api, ApiError } from '../lib/api.js';
+import { errorMessage } from '../lib/errors.js';
 import { useAuth } from '../components/AuthProvider.jsx';
 
 export default function ProfileSetup() {
@@ -14,7 +15,7 @@ export default function ProfileSetup() {
     setError('');
     const nick = nickname.trim();
     if (nick.length < 2 || nick.length > 10) {
-      setError('닉네임은 2~10자로 입력해 주세요.');
+      setError(nick.length === 0 ? '닉네임을 입력해 주세요.' : '닉네임은 2~10자로 입력해 주세요.');
       return;
     }
     setBusy(true);
@@ -31,10 +32,10 @@ export default function ProfileSetup() {
   }
 
   return (
-    <form className="card" onSubmit={onSubmit}>
+    <form className="card" onSubmit={onSubmit} noValidate>
       <h1>프로필 정하기</h1>
       <label>닉네임 (2~10자, 다른 친구에게 보여요)
-        <input value={nickname} onChange={(e) => setNickname(e.target.value)} maxLength={10} required />
+        <input value={nickname} onChange={(e) => setNickname(e.target.value)} maxLength={10} />
       </label>
       <fieldset>
         <legend>레벨</legend>

@@ -43,3 +43,48 @@ button.danger { background: #c0261c; margin-left: auto; }
 .answer.wrong { border-left: 6px solid #c0261c; }
 .answer p { margin: 0; }
 .button-link { display: inline-block; padding: .6rem 1rem; border-radius: 8px; background: #667; color: #fff; text-decoration: none; }
+
+/* ---- M9: 기록·순위·오류·모바일 ---- */
+h1 { font-size: 1.6rem; margin: .5rem 0; }
+h2 { font-size: 1.1rem; margin: .2rem 0; }
+.error-box { align-items: flex-start; }
+.tabs { display: flex; gap: .5rem; margin: .6rem 0; flex-wrap: wrap; }
+.tab { background: #e3e6ee; color: #223; }
+.tab.on { background: #2f6fed; color: #fff; }
+.summary { flex-direction: row; justify-content: space-around; text-align: center; margin-top: 1rem; }
+.summary div { display: flex; flex-direction: column; }
+.summary strong { font-size: 1.4rem; }
+.cal { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr)); gap: .4rem; }
+.day { background: #eef0f5; border-radius: 8px; text-align: center; padding: .3rem 0; line-height: 1.3; display: flex; flex-direction: column; font-size: .8rem; }
+.day.part { background: #dbe7ff; }
+.day.done { background: #2a9d4b; color: #fff; }
+.chart { width: 100%; height: auto; max-height: 150px; }
+.chart .bar { fill: #2f6fed; }
+.chart .axis { stroke: #aab; stroke-width: 1; }
+.chart .line { fill: none; stroke: #e07b00; stroke-width: 2; }
+.chart .dot { fill: #e07b00; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .35rem .5rem; text-align: left; border-bottom: 1px solid #e3e6ee; white-space: nowrap; }
+tr.empty td { color: #889; }
+tr.me td { background: #fff4c2; font-weight: 700; }
+tr.gap td { text-align: center; color: #889; }
+.badge { background: #2f6fed; color: #fff; border-radius: 10px; font-size: .7rem; padding: .05rem .45rem; margin-left: .4rem; }
+@media (max-width: 480px) {
+  :root { font-size: 16px; }
+  .page, .card { padding: 1rem; }
+  .card { margin-top: 1rem; }
+  .topbar { flex-wrap: wrap; gap: .4rem .8rem; padding: .5rem 1rem; }
+  .topbar nav { order: 3; flex-basis: 100%; }
+  .topbar .who { margin-left: auto; }
+  .read-head { gap: .8rem; }
+  .hourglass { width: 48px; height: 80px; }
+  .countdown { font-size: 2rem; }
+  .passage { padding: 1rem; font-size: 1.05rem; }
+  .actions button, .actions .button-link { flex: 1 1 auto; text-align: center; }
+  button.danger { margin-left: 0; }
+  .big-score { font-size: 2.4rem; }
+  .big-score strong { font-size: 2.8rem; }
+  .summary { flex-direction: column; gap: .4rem; }
+  button, input:not([type=radio]) { min-height: 44px; }
+}

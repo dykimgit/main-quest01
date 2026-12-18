@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
+import { errorMessage } from '../lib/errors.js';
 
 // 결과 화면. 점수·정답·해설은 submit 응답(서버)이 준 값을 그대로 보여 준다. 화면에서 다시 계산하지 않는다.
 // 제출 직후 Quiz가 sessionStorage에 넣어 둔 응답을 읽는다(계약에 결과 재조회 API는 없다).
@@ -28,7 +29,7 @@ export default function Result() {
       const { attempt } = await api.post('/attempts', {});
       nav(`/train/${attempt.id}/read`);
     } catch (e) {
-      setError(e.message);
+      setError(errorMessage(e));
       setBusy(false);
     }
   }
