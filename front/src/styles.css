@@ -30,3 +30,16 @@ fieldset { border: 1px solid #ccd; border-radius: 8px; }
 .actions { display: flex; gap: .6rem; margin-top: 1rem; flex-wrap: wrap; }
 button.secondary { background: #667; }
 button.danger { background: #c0261c; margin-left: auto; }
+.score-cap { margin-top: 0; flex-direction: row; align-items: baseline; gap: .6rem; }
+.question { background: #fff; border-radius: 12px; border: 0; box-shadow: 0 1px 4px #0002; margin: 1rem 0; padding: 1rem 1.2rem; }
+.question legend { font-weight: 700; padding: 0 .3rem; }
+.choice { flex-direction: row; align-items: center; gap: .6rem; font-weight: 400; padding: .3rem 0; cursor: pointer; }
+.big-score { font-size: 3rem; line-height: 1.2; }
+.big-score strong { font-size: 3.4rem; }
+.breakdown { margin: 0; padding-left: 1.2rem; }
+.answer h3 { margin: 0; font-size: 1rem; }
+.answer h3 span { font-size: .85rem; margin-left: .4rem; }
+.answer.right { border-left: 6px solid #2a9d4b; }
+.answer.wrong { border-left: 6px solid #c0261c; }
+.answer p { margin: 0; }
+.button-link { display: inline-block; padding: .6rem 1rem; border-radius: 8px; background: #667; color: #fff; text-decoration: none; }
