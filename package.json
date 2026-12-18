@@ -4,7 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "db:start": "supabase --workdir db start",
+    "db:stop": "supabase --workdir db stop",
+    "db:reset": "supabase --workdir db db reset",
+    "db:status": "supabase --workdir db status",
+    "check:contract": "node docs/tools/check_contract.mjs"
   },
   "repository": {
     "type": "git",
