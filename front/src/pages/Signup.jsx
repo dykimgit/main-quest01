@@ -1,0 +1,45 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { signUp, checkPassword } from '../lib/auth.js';
+
+export default function Signup() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function onSubmit(e) {
+    e.preventDefault();
+    setError('');
+    const problems = checkPassword(password);
+    if (problems.length) {
+      setError(`비밀번호: ${problems.join(' ')}`);
+      return;
+    }
+    setBusy(true);
+    const { error: err, session } = await signUp(email, password);
+    setBusy(false);
+    if (err) setError(err.message);
+    else if (!session) setNotice('가입 요청을 보냈어요. 이메일 확인이 필요하면 메일함을 확인해 주세요.');
+    // 세션이 오면 AuthProvider가 프로필 설정 화면으로 보낸다
+  }
+
+  return (
+    <form className="card" onSubmit={onSubmit}>
+      <h1>가입</h1>
+      <p className="hint">닉네임과 레벨은 다음 화면에서 정해요.</p>
+      <label>이메일
+        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
+      </label>
+      <label>비밀번호
+        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="new-password" />
+      </label>
+      <p className="hint">8자 이상, 영문 대문자·소문자·숫자를 모두 포함해 주세요.</p>
+      {error && <p className="error" role="alert">{error}</p>}
+      {notice && <p role="status">{notice}</p>}
+      <button type="submit" disabled={busy}>{busy ? '가입 중…' : '가입하기'}</button>
+      <p>이미 계정이 있어요. <Link to="/login">로그인</Link></p>
+    </form>
+  );
+}

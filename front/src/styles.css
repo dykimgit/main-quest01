@@ -1,0 +1,19 @@
+:root { font-size: 18px; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, 'Malgun Gothic', sans-serif; line-height: 1.8; color: #222; background: #f6f7f9; }
+.page, .card { max-width: 640px; margin: 0 auto; padding: 1.5rem; }
+.card { background: #fff; margin-top: 2rem; border-radius: 12px; box-shadow: 0 1px 4px #0002; display: flex; flex-direction: column; gap: .8rem; }
+.center { text-align: center; margin-top: 3rem; }
+label { display: flex; flex-direction: column; gap: .25rem; font-weight: 600; }
+.radio { flex-direction: row; align-items: center; display: inline-flex; margin-right: 1rem; }
+input:not([type=radio]) { font-size: 1rem; padding: .6rem; border: 1px solid #aab; border-radius: 8px; }
+button { font-size: 1rem; padding: .6rem 1rem; border: 0; border-radius: 8px; background: #2f6fed; color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button.link { background: none; color: #2f6fed; text-decoration: underline; }
+fieldset { border: 1px solid #ccd; border-radius: 8px; }
+.error { color: #c0261c; margin: 0; }
+.hint { color: #667; font-size: .85rem; margin: 0; }
+.topbar { display: flex; gap: 1rem; align-items: center; padding: .5rem 1.5rem; background: #fff; box-shadow: 0 1px 4px #0001; }
+.topbar nav { flex: 1; display: flex; gap: 1rem; }
+.topbar .brand { font-weight: 700; text-decoration: none; color: #222; }
+.mock-banner { background: #ffe9a8; text-align: center; font-size: .8rem; padding: .2rem; }
