@@ -112,6 +112,9 @@ test('POST /me/profile: 검증·생성·중복·인증', async () => {
   assert.equal(code(r), 'invalid_input');
   assert.ok(r.json.error.details.some((d) => d.startsWith('nickname:')) && r.json.error.details.some((d) => d.startsWith('grade:')));
   assert.equal((await call(u, 'POST', '/api/me/profile', { nickname: '열한글자열한글자열한글', grade: 1 })).status, 400);
+  r = await call(u, 'POST', '/api/me/profile', { nickname: 'a@b.com', grade: 1 });
+  assert.equal(r.status, 400); // B-09: @ 포함 닉네임 거부
+  assert.ok(r.json.error.details.some((d) => d.startsWith('nickname:')));
   assert.equal((await call(u, 'POST', '/api/me/profile', { nickname: '가나다', grade: '2' })).status, 400);
   assert.equal((await call(u, 'POST', '/api/me/profile', { nickname: '가나다', grade: 1.5 })).status, 400);
 

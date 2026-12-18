@@ -54,7 +54,13 @@ export default function Home() {
         </button>
       );
     } else if (today.quota_done) {
-      action = <p className="notice">오늘 훈련을 모두 마쳤어요. 내일 또 만나요!</p>;
+      // A-08: 버튼은 숨기지 않고 비활성으로 보여 준다.
+      action = (
+        <>
+          <button disabled>훈련 시작</button>
+          <p className="notice">오늘 훈련을 모두 마쳤어요. 내일 또 만나요!</p>
+        </>
+      );
     } else if (!today.passages_left) {
       action = <p className="notice">풀 수 있는 지문이 없어요. 새 지문이 추가되면 다시 올게요.</p>;
     } else {

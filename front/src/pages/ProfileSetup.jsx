@@ -18,6 +18,10 @@ export default function ProfileSetup() {
       setError(nick.length === 0 ? '닉네임을 입력해 주세요.' : '닉네임은 2~10자로 입력해 주세요.');
       return;
     }
+    if (nick.includes('@')) {
+      setError('닉네임에 @는 쓸 수 없어요. 이메일 주소처럼 보이면 안 돼요.');
+      return;
+    }
     setBusy(true);
     try {
       await api.post('/me/profile', { nickname: nick, grade });

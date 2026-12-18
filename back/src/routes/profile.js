@@ -23,7 +23,8 @@ const profileSchema = z.object({
   nickname: z
     .string({ message: NICK_MSG })
     .trim()
-    .refine((s) => [...s].length >= 2 && [...s].length <= 10, NICK_MSG),
+    .refine((s) => [...s].length >= 2 && [...s].length <= 10, NICK_MSG)
+    .refine((s) => !s.includes('@'), '@는 쓸 수 없어요.'),
   grade: z.number({ message: '1~3 중 하나여야 해요.' }).int('1~3 중 하나여야 해요.').min(1, '1~3 중 하나여야 해요.').max(3, '1~3 중 하나여야 해요.'),
 });
 

@@ -13,8 +13,9 @@ export default function Layout() {
         </div>
       )}
       <header className="topbar">
-        <Link to="/" className="brand">독해력 훈련</Link>
+        <Link to="/" className="brand" aria-label="독해력 훈련 홈으로 가기">독해력 훈련</Link>
         <nav>
+          <Link to="/">홈</Link>
           <Link to="/stats">내 기록</Link>
           <Link to="/ranking">순위</Link>
         </nav>

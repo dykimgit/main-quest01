@@ -64,7 +64,7 @@ main-quest01/
 ## 5. 데이터 모델
 | 테이블 | 주요 컬럼 | 설명 |
 |---|---|---|
-| `profiles` | `id`(= auth.users.id), `nickname`(unique, 2~10자), `grade`(1~3, **가입 시 선택한 레벨**, 변경 없음), `created_at` | 가입 직후 `POST /api/me/profile`로 생성. 순위에는 nickname만 사용 |
+| `profiles` | `id`(= auth.users.id), `nickname`(unique, 2~10자, `@` 불가 — API에서 검증), `grade`(1~3, **가입 시 선택한 레벨**, 변경 없음), `created_at` | 가입 직후 `POST /api/me/profile`로 생성. 순위에는 nickname만 사용 |
 | `passages` | `id`, `title`, `body`, `grade`(1~3), `char_count`, `time_limit_sec`, `source_note` | 지문. 제한 시간(30/60/120)은 지문마다 지정. 출처/저작권 메모 포함 |
 | `questions` | `id`, `passage_id`, `seq`(1~3), `type`(기본 `choice`), `prompt`, `choices`(jsonb, 4개) | 지문당 3문제 (사실 확인 / 추론 / 핵심 내용). **정답 없음** |
 | `question_answers` | `question_id`(pk), `correct_index`, `explanation` | **정답·해설은 별도 테이블**, 어떤 클라이언트 역할에도 정책을 주지 않음 |

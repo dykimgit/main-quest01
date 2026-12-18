@@ -36,6 +36,7 @@ export async function handleMock(method, path, body, session) {
     const details = [];
     const nickname = typeof body?.nickname === 'string' ? body.nickname.trim() : '';
     if (nickname.length < 2 || nickname.length > 10) details.push('nickname: 2~10자로 입력해 주세요.');
+    else if (nickname.includes('@')) details.push('nickname: @는 쓸 수 없어요.');
     if (![1, 2, 3].includes(body?.grade)) details.push('grade: 1~3 중 하나여야 해요.');
     if (details.length) return err(400, 'invalid_input', '입력값을 확인해 주세요.', details);
     if (profiles[uid]) return err(409, 'profile_exists', '이미 프로필이 있어요.');
