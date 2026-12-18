@@ -5,11 +5,14 @@ import { requireAuth } from './middleware/auth.js';
 import { errorHandler, notFoundHandler } from './middleware/error.js';
 import { getProfile } from './services/profile.js';
 import { Errors } from './errors.js';
+import { profileRouter } from './routes/profile.js';
+import { todayRouter } from './routes/today.js';
+import { attemptsRouter } from './routes/attempts.js';
 
 /**
- * @param {{ config: { corsOrigin: string }, supabase: any }} deps
+ * @param {{ config: { corsOrigin: string }, supabase: any, now?: () => Date }} deps  now: 시계 주입(테스트용)
  */
-export function createApp({ config, supabase }) {
+export function createApp({ config, supabase, now = () => new Date() }) {
   const app = express();
   app.disable('x-powered-by');
   app.use(helmet());
@@ -32,6 +35,10 @@ export function createApp({ config, supabase }) {
       next(e);
     }
   });
+
+  api.use('/me', profileRouter({ supabase }));
+  api.use('/today', todayRouter({ supabase, now }));
+  api.use('/attempts', attemptsRouter({ supabase, now }));
 
   app.use('/api', api);
   app.use(notFoundHandler);
