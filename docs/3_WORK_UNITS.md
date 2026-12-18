@@ -288,7 +288,7 @@ M0 ─┬─▶ M1 ─┬─▶ M2 (시드) ────────────
 - 인수인계: `docs/handoff/M11_supabase_cloud.md`
 
 ### M12. Render 배포와 최종 확인 · 0:25
-- [ ] 완료
+- [x] 완료
 - 선행: M11, GitHub push, `RENDER_API_KEY`
 - 시작 시 읽을 인수인계: M10, M11
 - 추가로 읽을 것: 기술명세서 9, 10절, `4_FINAL_CHECKLIST.md` 전체
