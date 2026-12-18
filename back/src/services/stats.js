@@ -27,9 +27,12 @@ export async function myStats(supabase, userId, days, now) {
 
   const byDate = new Map();
   for (const r of rows) {
-    const d = byDate.get(r.kst_date) ?? { score: 0, completed_count: 0 };
+    const d = byDate.get(r.kst_date) ?? { score: 0, completed_count: 0, speeds: [] };
     d.score += Number(r.score ?? 0);
     d.completed_count += 1;
+    if (r.status === 'submitted' && r.reading_sec != null) {
+      d.speeds.push(readingSpeedCpm(r.passage.char_count, Number(r.reading_sec)));
+    }
     byDate.set(r.kst_date, d);
   }
 
@@ -38,7 +41,9 @@ export async function myStats(supabase, userId, days, now) {
   for (let i = days - 1; i >= 0; i--) {
     const date = addDays(today, -i);
     const d = byDate.get(date);
-    daily.push({ date, score: d?.score ?? 0, completed_count: d?.completed_count ?? 0 });
+    // 그날 submitted 속도 평균(소수 첫째 자리). submitted가 없으면 null
+    const dayAvg = d?.speeds.length ? Math.round((d.speeds.reduce((a, b) => a + b, 0) / d.speeds.length) * 10) / 10 : null;
+    daily.push({ date, score: d?.score ?? 0, completed_count: d?.completed_count ?? 0, avg_speed_cpm: dayAvg });
   }
 
   // 평균 읽기 속도: 조회 기간 안의 submitted attempt 평균 (없으면 null)

@@ -19,6 +19,7 @@
 
 ## 4. 결정과 가정
 - **평균 읽기 속도(`avg_reading_speed_cpm`)는 조회 기간(`days`) 안의 `submitted`만** 평균(계약은 기간을 명시하지 않음). 소수 첫째 자리 반올림.
+- **(v0.2 계약 반영, M9 요청) `daily[].avg_speed_cpm`**: 그날 `submitted` attempt의 `readingSpeedCpm` 평균을 소수 첫째 자리로 반올림, `submitted`가 없으면(기록 없는 날·포기만 한 날) `null`. 기간 평균 `avg_reading_speed_cpm`의 의미는 그대로. 수정: `back/src/services/stats.js`, `back/test/stats.test.js`(deepEqual 갱신 + 일별 평균·반올림·null 테스트 추가). `node --test` 76개 통과.
 - **통계의 완료 수**는 `submitted`+`abandoned`(M4 `todaySummary`와 같은 기준), 연속 달성일은 완료 ≥ `QUOTA`(3)인 날이 오늘(미달이면 어제)부터 이어진 일수. 연속일은 `days`와 무관하게 전체 기록 기준.
 - 통계·순위 조회도 `sweepStale`로 **조회한 본인**의 낡은 미완료를 먼저 포기 처리한다(다른 사용자 것은 건드리지 않음).
 - 순위의 레벨 범위는 `attempts → profiles(grade)` 조인으로 거른다(`buildRanking`도 한 번 더 거름). 집계는 서버(JS). Supabase 기본 조회 한도(1000행)가 있어 사용자가 수백 명을 넘으면 페이지 처리 필요(MVP 범위 밖).

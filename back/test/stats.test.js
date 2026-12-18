@@ -38,10 +38,11 @@ test('일별 점수 합·완료 수, 없는 날 0점, 평균 속도, 연속 달�
 
   const s = ok(await stats(u));
   const by = Object.fromEntries(s.daily.map((d) => [d.date, d]));
-  assert.deepEqual(by['2026-03-10'], { date: '2026-03-10', score: 240, completed_count: 3 });
-  assert.deepEqual(by['2026-03-09'], { date: '2026-03-09', score: 110, completed_count: 3 });
-  assert.deepEqual(by['2026-03-08'], { date: '2026-03-08', score: 200, completed_count: 2 });
-  assert.deepEqual(by['2026-03-06'], { date: '2026-03-06', score: 0, completed_count: 0 }); // 기록 없는 날
+  // 일별 속도: 3-10 → (240+240+120)/3 = 200, 3-09 → 포기 제외 submitted 2건 = 240
+  assert.deepEqual(by['2026-03-10'], { date: '2026-03-10', score: 240, completed_count: 3, avg_speed_cpm: 200 });
+  assert.deepEqual(by['2026-03-09'], { date: '2026-03-09', score: 110, completed_count: 3, avg_speed_cpm: 240 });
+  assert.deepEqual(by['2026-03-08'], { date: '2026-03-08', score: 200, completed_count: 2, avg_speed_cpm: 240 });
+  assert.deepEqual(by['2026-03-06'], { date: '2026-03-06', score: 0, completed_count: 0, avg_speed_cpm: null }); // 기록 없는 날
   assert.equal(s.streak_days, 2); // 3-10, 3-09 달성 → 3-08 미달에서 끊김
   // 속도: 120자 ÷ 30초·60 = 240 (6건), 120자 ÷ 60초·60 = 120 (1건) → 포기 제외 평균
   const speeds = [240, 240, 120, 240, 240, 240, 240, 240, 240, 240]; // 제출 10건: 60초 1건 + 30초 9건
@@ -60,7 +61,27 @@ test('오늘이 아직 미달이면 어제까지의 연속을 센다 / 기간보
   assert.equal(ok(await stats(u)).streak_days, 4);
   const s1 = ok(await stats(u, '?days=1')); // 조회 기간이 1일이어도 연속일은 전체 기록 기준
   assert.equal(s1.streak_days, 4);
-  assert.deepEqual(s1.daily, [{ date: '2026-03-10', score: 30, completed_count: 1 }]);
+  assert.deepEqual(s1.daily, [{ date: '2026-03-10', score: 30, completed_count: 1, avg_speed_cpm: 240 }]);
+});
+
+test('daily[].avg_speed_cpm: 일별 평균·소수 첫째 자리 반올림·포기만 한 날/기록 없는 날 null', async () => {
+  const u = await h.mkUser();
+  // 3-10: 120자를 7초(1028.571…)·30초(240)에 읽음 → 평균 634.2857… → 634.3
+  await h.mkAttempt(u, ps[0], { date: '2026-03-10', score: 50, readingSec: 7 });
+  await h.mkAttempt(u, ps[1], { date: '2026-03-10', score: 50, readingSec: 30 });
+  // 3-09: 30초(240)·40초(180) 평균 210, 포기 1건은 속도에서 제외
+  await h.mkAttempt(u, ps[2], { date: '2026-03-09', score: 50, readingSec: 30 });
+  await h.mkAttempt(u, ps[3], { date: '2026-03-09', score: 50, readingSec: 40 });
+  await h.mkAttempt(u, ps[4], { date: '2026-03-09', status: 'abandoned' });
+  // 3-08: 포기만 → null (completed_count 는 1)
+  await h.mkAttempt(u, ps[5], { date: '2026-03-08', status: 'abandoned' });
+
+  const by = Object.fromEntries(ok(await stats(u)).daily.map((d) => [d.date, d]));
+  assert.equal(by['2026-03-10'].avg_speed_cpm, 634.3);
+  assert.equal(by['2026-03-09'].avg_speed_cpm, 210);
+  assert.equal(by['2026-03-08'].avg_speed_cpm, null);
+  assert.equal(by['2026-03-08'].completed_count, 1);
+  assert.equal(by['2026-03-07'].avg_speed_cpm, null); // 기록 없는 날
 });
 
 test('어제도 미달이면 연속 0', async () => {
@@ -99,5 +120,5 @@ test('자정이 지난 미완료 attempt는 포기(0점)로 세어진다', async
   assert.ifError(error);
   const s = ok(await stats(u));
   const d = s.daily.find((x) => x.date === '2026-03-09');
-  assert.deepEqual(d, { date: '2026-03-09', score: 0, completed_count: 1 });
+  assert.deepEqual(d, { date: '2026-03-09', score: 0, completed_count: 1, avg_speed_cpm: null });
 });
