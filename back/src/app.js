@@ -8,6 +8,8 @@ import { Errors } from './errors.js';
 import { profileRouter } from './routes/profile.js';
 import { todayRouter } from './routes/today.js';
 import { attemptsRouter } from './routes/attempts.js';
+import { statsRouter } from './routes/stats.js';
+import { rankingRouter } from './routes/ranking.js';
 
 /**
  * @param {{ config: { corsOrigin: string }, supabase: any, now?: () => Date }} deps  now: 시계 주입(테스트용)
@@ -39,6 +41,8 @@ export function createApp({ config, supabase, now = () => new Date() }) {
   api.use('/me', profileRouter({ supabase }));
   api.use('/today', todayRouter({ supabase, now }));
   api.use('/attempts', attemptsRouter({ supabase, now }));
+  api.use('/stats', statsRouter({ supabase, now }));
+  api.use('/ranking', rankingRouter({ supabase, now }));
 
   app.use('/api', api);
   app.use(notFoundHandler);
